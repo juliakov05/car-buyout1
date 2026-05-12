@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты – АвтоВыкуп</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+    .contacts-page { padding: 40px 20px; }
+    .contacts-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin-top: 30px;
+        align-items: start;  /* <-- ЭТО ПОДНИМАЕТ КАРТУ */
+    }
+    .contacts-info p { margin-bottom: 15px; }
+    .contacts-map img {
+        width: 70%;
+        border-radius: 8px;
+        display: block;
+    }
+    @media (max-width: 768px) {
+        .contacts-grid { grid-template-columns: 1fr; }
+        .contacts-map img { width: 100%; }
+    }
+</style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <a href="/" class="logo">АвтоВыкуп</a>
+            <nav class="main-nav">
+                <a href="/" class="<%= currentPage === 'home' ? 'active' : '' %>">Главная</a>
+                <a href="/services" class="<%= currentPage === 'services' ? 'active' : '' %>">Услуги</a>
+                <a href="/reviews" class="<%= currentPage === 'reviews' ? 'active' : '' %>">Отзывы</a>
+                <a href="/contacts" class="<%= currentPage === 'contacts' ? 'active' : '' %>">Контакты</a>
+                <a href="/admin" class="admin-entry">Администратор</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container contacts-page">
+        <h1>Контакты</h1>
+        <div class="contacts-grid">
+            <div class="contacts-info">
+                <h3>📞 Телефон</h3>
+                <p>+7 (3952) 77-77-77</p>
+                <h3>✉️ Email</h3>
+                <p>info@avtovikup.ru</p>
+                <h3>📍 Адрес</h3>
+                <p>г. Иркутск, ул. Ленина, д. 1</p>
+            </div>
+            <div class="contacts-map">
+                <h3> Мы на карте</h3>
+                <img src="/images/image13.png" alt="Карта">
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 АвтоВыкуп. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

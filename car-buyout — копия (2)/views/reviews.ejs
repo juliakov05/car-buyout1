@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы — АвтоВыкуп</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* Дополнительные адаптивные стили для отзывов */
+        @media (max-width: 768px) {
+            .reviews-grid {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .reviews-form {
+                width: 100%;
+            }
+            .reviews-list {
+                width: 100%;
+            }
+            .tags-filter {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .tags-filter .btn {
+                margin-bottom: 8px;
+            }
+            .review-card {
+                padding: 12px;
+            }
+            .hero__content h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <a href="/" class="logo">АвтоВыкуп</a>
+            <nav class="main-nav">
+                <a href="/" class="<%= currentPage === 'home' ? 'active' : '' %>">Главная</a>
+                <a href="/services" class="<%= currentPage === 'services' ? 'active' : '' %>">Услуги</a>
+                <a href="/reviews" class="<%= currentPage === 'reviews' ? 'active' : '' %>">Отзывы</a>
+                <a href="/contacts" class="<%= currentPage === 'contacts' ? 'active' : '' %>">Контакты</a>
+                <a href="/admin" class="admin-entry">Администратор</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero reviews-hero">
+            <div class="container hero__content">
+                <h1>Отзывы клиентов</h1>
+                <p class="hero-lead">⭐️ <span class="avg"><%= average %></span> <span class="muted">(на основе <%= count %> отзывов)</span></p>
+                <a href="#add-review" class="btn btn--primary ripple">Оставить отзыв</a>
+            </div>
+        </section>
+
+        <section class="container reviews-page">
+
+            <div class="tags-filter">
+                <% tagsList.forEach(tag => { %>
+                    <% const tagValue = tag === 'все' ? 'all' : tag %>
+                    <a href="/reviews?tag=<%= encodeURIComponent(tagValue) %>" class="btn btn--small <%= selectedTag===tag||selectedTag===tagValue? 'active' : '' %>"><%= tag.charAt(0).toUpperCase()+tag.slice(1) %></a>
+                <% }) %>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="reviews-list">
+                    <% if (reviews.length===0) { %>
+                        <p>Пока нет отзывов.</p>
+                        <% } else { %>
+                            <% reviews.forEach(r => { %>
+                                <div class="review-card">
+                                    <div class="review-header">
+                                        <strong><%= r.name %></strong>
+                                        <span class="rating">⭐ <%= r.rating %></span>
+                                    </div>
+                                    <div class="review-text"><%= r.text %></div>
+                                    <% if (r.tags) { %>
+                                        <div class="review-tags">
+                                            <% r.tags.split(',').forEach(t => { if (t.trim()) { const tv = t.trim(); %>
+                                                <span class="tag" data-tag="<%= tv.toLowerCase() %>"><%= tv.charAt(0).toUpperCase()+tv.slice(1) %></span>
+                                            <% } }) %>
+                                        </div>
+                                    <% } %>
+                                    <div class="review-date"><%= r.created_at %></div>
+                                </div>
+                            <% }) %>
+                        <% } %>
+                </div>
+
+                <aside class="reviews-form" id="add-review">
+                    <h3>Оставить отзыв</h3>
+                    <% if (locals.error && locals.error.field==='form') { %>
+                        <div class="alert alert--error"><%= error.message %></div>
+                    <% } %>
+                    <form action="/reviews" method="POST" id="reviewForm">
+                        <div class="form-group">
+                            <label for="name">Имя</label>
+                            <input type="text" id="name" name="name" placeholder="Ваше имя">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rating">Оценка (звезды)</label>
+                            <select id="rating" name="rating">
+                                <option value="5">5</option>
+                                <option value="4.5">4.5</option>
+                                <option value="4">4</option>
+                                <option value="3.5">3.5</option>
+                                <option value="3">3</option>
+                                <option value="2.5">2.5</option>
+                                <option value="2">2</option>
+                                <option value="1.5">1.5</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Теги</label>
+                            <div class="checkboxes">
+                                <label><input type="checkbox" name="tags" value="быстро"> Быстро</label>
+                                <label><input type="checkbox" name="tags" value="дёшево"> Дёшево</label>
+                                <label><input type="checkbox" name="tags" value="качественно"> Качественно</label>
+                                <label><input type="checkbox" name="tags" value="дорого"> Дорого</label>
+                                <label><input type="checkbox" name="tags" value="вежливо"> Вежливо</label>
+                                <label><input type="checkbox" name="tags" value="долго"> Долго</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="text">Комментарий</label>
+                            <textarea id="text" name="text" rows="4" placeholder="Текст отзыва"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn--primary">Отправить</button>
+                    </form>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 АвтоВыкуп. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

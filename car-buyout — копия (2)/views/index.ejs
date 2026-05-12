@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АвтоВыкуп – Срочный выкуп автомобилей</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+        }
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .hero {
+            flex: 1;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .footer {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+    <div class="container header__inner">
+        <a href="/" class="logo">АвтоВыкуп</a>
+        <nav class="main-nav">
+            <a href="/" class="<%= currentPage === 'home' ? 'active' : '' %>">Главная</a>
+            <a href="/services" class="<%= currentPage === 'services' ? 'active' : '' %>">Услуги</a>
+            <a href="/reviews" class="<%= currentPage === 'reviews' ? 'active' : '' %>">Отзывы</a>
+            <a href="/contacts" class="<%= currentPage === 'contacts' ? 'active' : '' %>">Контакты</a>
+            <a href="/admin" class="admin-entry">Администратор</a>
+        </nav>
+    </div>
+</header>
+
+    <main>
+        <section class="hero" style="background-image: url('/images/hero-bg.jpg'); background-size: cover; background-position: center; min-height: 0;">
+            <div class="container hero__content">
+                <h1>Срочный выкуп авто по всей России</h1>
+                <p>Оцените ваш автомобиль за 2 минуты – приедем и заберём в тот же день</p>
+                <a href="#form-section" class="btn btn--primary ripple">Оценить стоимость</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 АвтоВыкуп. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги – АвтоВыкуп</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="header">
+    <div class="container header__inner">
+        <a href="/" class="logo">АвтоВыкуп</a>
+        <nav class="main-nav">
+            <a href="/" class="<%= currentPage === 'home' ? 'active' : '' %>">Главная</a>
+            <a href="/services" class="<%= currentPage === 'services' ? 'active' : '' %>">Услуги</a>
+            <a href="/reviews" class="<%= currentPage === 'reviews' ? 'active' : '' %>">Отзывы</a>
+            <a href="/contacts" class="<%= currentPage === 'contacts' ? 'active' : '' %>">Контакты</a>
+            <a href="/admin" class="admin-entry">Администратор</a>
+        </nav>
+    </div>
+</header>
+
+    <main>
+        <section class="benefits">
+            <div class="container">
+                <h2>Почему выбирают нас</h2>
+                <div class="benefits__grid">
+                    <div class="benefit-card">
+                        <img src="/images/icon-speed.png" alt="Скорость" width="64">
+                        <h3>Быстро</h3>
+                        <p>Оценка за 15 минут, оплата сразу на карту</p>
+                    </div>
+                    <div class="benefit-card">
+                        <img src="/images/icon-money.png" alt="Честная цена" width="64">
+                        <h3>Честная цена</h3>
+                        <p>Рыночная оценка без скрытых комиссий</p>
+                    </div>
+                    <div class="benefit-card">
+                        <img src="/images/icon-docs.png" alt="Юридическая чистота" width="64">
+                        <h3>Юридическая чистота</h3>
+                        <p>Полный пакет документов и гарантии</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="form-section" class="evaluation">
+            <div class="container">
+                <h2>Узнайте стоимость вашего авто</h2>
+
+                <% if (locals.success) { %>
+                    <div class="success-message">
+                        Спасибо! Ваша заявка успешно отправлена. Мы свяжемся с вами в ближайшее время.
+                    </div>
+                <% } %>
+
+                <form action="/api/submit" method="POST" class="eval-form">
+                    <div class="form-group">
+                        <label for="make">Марка</label>
+                        <input type="text" id="make" name="make" placeholder="Например, Toyota" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="model">Модель</label>
+                        <input type="text" id="model" name="model" placeholder="Camry" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="year">Год выпуска</label>
+                        <input type="number" id="year" name="year" min="1990" max="2026" placeholder="2020" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mileage">Пробег, км</label>
+                        <input type="number" id="mileage" name="mileage" placeholder="100000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <input type="text" id="phone" name="phone" placeholder="+7 (999) 123-45-67" required>
+                        <% if (locals.error && locals.error.field === 'phone') { %>
+                            <div class="error" style="color: red; margin-top: 5px;"><%= locals.error.message %></div>
+                        <% } %>
+                    </div>
+                    <button type="submit" class="btn btn--primary ripple">Отправить заявку</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 АвтоВыкуп. Все права защищены.</p>
+        </div>
+    </footer>
+    <script src="/js/main.js"></script>
+</body>
+</html>
